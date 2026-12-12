@@ -93,3 +93,4 @@ postal files
 - https://github.com/DevBlocky/nearest-postal/blob/master/old-postals.json
 - https://github.com/DevBlocky/nearest-postal/blob/master/ocrp-postals.json
 - https://github.com/DevBlocky/nearest-postal/blob/master/new-postals.json
+drop them in Data/postals
