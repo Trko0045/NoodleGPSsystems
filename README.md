@@ -74,7 +74,6 @@ html/                 one NUI page: label, postal, speed sign
 
 ## Name lock and escrow
 - The folder must be named `NoodleGPSSystems`, otherwise the resource prints a message and does nothing.
-- `config.lua` and `data/speedlimits.lua` are listed in `escrow_ignore`, so they stay editable. NUI files, JSON data and images are never encrypted.
 
 ## Theme
 `Config.Theme` sets the accent colour, panel colour, opacity, corner radius and size of the street label and postal panels. The speed signs keep their real-world look.
