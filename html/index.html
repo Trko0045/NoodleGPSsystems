@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NoodleGPSSystems</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main id="app">
+        <!-- Street label: direction badge | street + area -->
+        <div id="label" class="fx hidden panel">
+            <div class="badge"><span id="direction"></span></div>
+            <div class="vicinity">
+                <span id="street"></span>
+                <span id="zone"></span>
+            </div>
+        </div>
+
+        <!-- Nearest postal -->
+        <div id="postal" class="fx hidden panel pill">
+            <span id="postal-name"></span>
+            <span id="postal-code"></span>
+            <span class="dist"><span id="postal-distance"></span> m</span>
+        </div>
+
+        <!-- Speed limit sign (+ advisory sign on top) -->
+        <div id="speed" class="fx hidden">
+            <div id="advisory-sign" class="hidden">
+                <div id="advisory-background">
+                    <p id="advisory-label"></p>
+                    <p id="advisory-numerals"></p>
+                </div>
+            </div>
+            <div id="sign" class="fx">
+                <div id="background">
+                    <p id="numerals"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings menu (player toggles) -->
+        <section id="menu" class="fx hidden panel" role="dialog" aria-label="Settings">
+            <header>
+                <h1 id="menu-title"></h1>
+                <button id="menu-close" type="button" aria-label="Close">&times;</button>
+            </header>
+            <ul id="menu-list"></ul>
+            <footer id="menu-hint"></footer>
+        </section>
+    </main>
+</body>
+</html>

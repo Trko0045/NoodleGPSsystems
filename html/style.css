@@ -1,0 +1,399 @@
+/* ---------- Fonts ---------- */
+@font-face { font-family: chalet; src: url('fonts/ChaletComprime-CologneSixty.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: highwaygothic; src: url('fonts/Highway-Gothic-Regular.ttf'); }
+@font-face { font-family: din1451; src: url('fonts/DINMittelschriftStd.otf'); }
+@font-face { font-family: transport; src: url('fonts/Transport-Medium.ttf'); }
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+	background: transparent;
+	min-height: 100vh;
+	min-width: 100vw;
+	overflow: hidden;
+	position: relative;
+	pointer-events: none;
+	font-family: chalet, Arial, sans-serif;
+	font-style: normal;
+	font-weight: normal;
+}
+
+#app { transition: opacity 0.2s ease; }
+body.off #app { opacity: 0; } /* pause menu / hidden HUD */
+
+/* Fade in/out. `visibility` is delayed on hide so the fade can finish. */
+.fx { transition: opacity 0.4s ease, visibility 0s linear 0s; }
+.hidden { opacity: 0; visibility: hidden; }
+.fx.hidden { transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+
+.stroke { /* used by the speed signs only */
+	text-shadow:
+		-1px -1px 0 #000, 0 -1px 0 #000, 1px -1px 0 #000, 1px 0 0 #000,
+		1px 1px 0 #000, 0 1px 0 #000, -1px 1px 0 #000, -1px 0 0 #000,
+		2px 3px 2px rgba(0, 0, 0, 0.75);
+}
+
+/* ---------- Theme (Config.Theme -> CSS variables, see script.js `config`) ---------- */
+:root {
+	--accent: rgb(240, 200, 80);
+	--panel: rgba(18, 20, 26, 0.78);
+	--radius: 10px;
+	--ui-scale: 1;
+	--text: #f2f4f8;
+	--muted: rgb(155, 160, 170);
+	--ok: rgb(114, 204, 114);
+}
+
+/* Shared glass panel look (Aeden UI): dark translucent card, thin border, accent edge */
+.panel {
+	position: absolute;
+	background: var(--panel);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-left: 3px solid var(--accent);
+	border-radius: var(--radius);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+	backdrop-filter: blur(6px);
+	color: var(--text);
+	font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	transform: scale(var(--ui-scale));
+	transform-origin: left bottom;
+	white-space: nowrap;
+}
+
+/* ---------- Street label ---------- */
+#label {
+	left: 17.55%;
+	bottom: 4.4%;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 16px 8px 10px;
+}
+
+#label .badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	height: 40px;
+	padding: 0 6px;
+	border-radius: calc(var(--radius) - 3px);
+	background: color-mix(in srgb, var(--accent) 22%, transparent);
+	color: var(--accent);
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+#label .vicinity {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	line-height: 1.15;
+}
+
+#street { font-size: 22px; font-weight: 600; }
+#zone { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- Nearest postal ---------- */
+#postal {
+	left: 17.55%;
+	bottom: 0.6%;
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 5px 14px;
+	font-size: 15px;
+}
+#postal-name { color: var(--accent); font-weight: 600; }   /* in a vehicle */
+#postal.muted #postal-name { color: var(--muted); }         /* on foot */
+#postal-code { font-weight: 700; }
+#postal .dist { color: var(--ok); font-size: 13px; }
+
+/* ---------- Settings menu ---------- */
+#menu {
+	left: 50%;
+	top: 50%;
+	bottom: auto;
+	width: 340px;
+	padding: 14px 16px 10px;
+	transform: translate(-50%, -50%) scale(var(--ui-scale));
+	transform-origin: center;
+	pointer-events: auto;
+	white-space: normal;
+}
+#menu header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+#menu h1 { font-size: 18px; font-weight: 600; }
+#menu-close {
+	width: 28px; height: 28px; border: 0; border-radius: 6px;
+	background: transparent; color: var(--muted); font-size: 20px; cursor: pointer;
+}
+#menu-close:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+#menu-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+#menu-list li {
+	display: flex; align-items: center; justify-content: space-between;
+	padding: 9px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); font-size: 15px;
+}
+#menu-list button.switch {
+	position: relative; width: 42px; height: 22px; border: 0; border-radius: 11px;
+	background: rgba(255, 255, 255, 0.18); cursor: pointer; transition: background 0.15s ease;
+}
+#menu-list button.switch::after {
+	content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+	border-radius: 50%; background: #fff; transition: transform 0.15s ease;
+}
+#menu-list button.switch[aria-checked="true"] { background: var(--accent); }
+#menu-list button.switch[aria-checked="true"]::after { transform: translateX(20px); }
+#menu footer { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: right; }
+
+/* ---------- Speed limit ---------- */
+#speed {
+	position: absolute;
+	left: var(--speed-left, 25vh);
+	bottom: var(--speed-bottom, 3vh);
+	transform: scale(var(--speed-scale, 0.3));
+}
+
+#background {
+	background-repeat: no-repeat;
+	background-size: cover;
+	height: 12rem;
+	width: 12rem;
+}
+
+#numerals,
+#advisory-numerals { transition: opacity 0.2s ease; }
+#numerals.dim,
+#advisory-numerals.dim { opacity: 0; }
+
+#numerals { text-align: center; margin: 0; }
+
+/* Regular signs (one block per style: background-<name> / numerals-<name>) */
+/* United States */
+.background-us-standard {
+	background: url("images/us_standard.png");
+}
+.numerals-us-standard {
+	color: rgb(35, 31, 32);
+	font-size: 5.5rem;
+	font-weight: bold;
+	font-family: highwaygothic;
+	padding-top: 5.8rem;
+	transform:scale(1.15, 1);
+	letter-spacing: 0.25rem;
+	text-indent: 0.25rem;
+}
+
+.background-us-oregon {
+	background: url("images/us_oregon.png");
+}
+.numerals-us-oregon {
+	padding-top: 2.5rem;
+	color: rgb(0, 0, 0);
+	font-size: 9rem;
+	font-family: highwaygothic;
+    transform:scale(0.80, 1);
+}
+
+.background-us-metric {
+	background: url("images/us_metric.png");
+}
+.numerals-us-metric {
+	padding-top: 5.42rem;
+	color: rgb(0, 0, 0);
+	font-size: 3rem;
+	font-family: highwaygothic;
+}
+
+/* Canada */
+.background-canada-standard {
+	background: url("images/canada_standard.png");
+}
+.numerals-canada-standard {
+	padding-top: 3.75rem;
+	color: rgb(35, 31, 32);
+	font-size: 6.5rem;
+	font-family: highwaygothic;
+}
+
+.background-canada-ontario {
+	background: url("images/canada_ontario.png");
+}
+.numerals-canada-ontario {
+	padding-top: 3.25rem;
+	color: rgb(0, 0, 0);
+	font-size: 6rem;
+	font-family: highwaygothic;
+}
+
+.background-canada-yt-bc {
+	background: url("images/canada_yt_bc.png");
+}
+.numerals-canada-yt-bc {
+	padding-top: 2rem;
+	color: rgb(0, 0, 0);
+	font-size: 7rem;
+	font-family: Arial;
+	font-weight: 600;
+}
+
+/* Germany */
+.background-germany {
+	background: url("images/germany.png");
+}
+.numerals-germany {
+	padding-top: 2rem;
+	color: rgb(0, 0, 0);
+	font-size: 7rem;
+	font-family: din1451;
+}
+
+.numerals-cramp-germany {
+	padding-top: 2.5rem;
+	font-size: 6rem;
+	letter-spacing: -0.3rem;
+	text-indent: -0.3rem;
+}
+
+/* Japan */
+.background-japan {
+	background: url("images/japan.png");
+}
+.numerals-japan {
+	padding-top: 2.6rem;
+	color: rgb(0, 102, 179);
+	font-size: 6rem;
+	font-family: Arial;
+}
+
+/* United Kingdom */
+.background-united-kingdom {
+	background: url("images/united_kingdom.png");
+}
+.numerals-united-kingdom {
+	padding-top: 2.2rem;
+	color: rgb(0, 0, 0);
+	font-size: 6.5rem;
+	font-family: transport;
+    font-weight: bold;
+}
+
+/* Amber */
+.background-amber {
+	background: url("images/amber.png");
+}
+.numerals-amber {
+	padding-top: 1.9rem;
+	color: rgb(0, 0, 0);
+	font-size: 7.25rem;
+	font-family: Arial;
+	font-weight: bold;
+}
+
+/* Australia */
+.background-australia {
+	background: url("images/australia.png");
+}
+.numerals-australia {
+	padding-top: 3.2rem;
+	color: rgb(0, 0, 0);
+	font-size: 5.25rem;
+	font-family: highwaygothic;
+}
+
+/* ---------- Advisory sign (slides open above the main sign) ---------- */
+#advisory-sign {
+	overflow: hidden;
+	max-height: 14rem;
+	transition: max-height 0.5s ease, opacity 0.5s ease, visibility 0s linear 0s;
+}
+#advisory-sign.hidden {
+	max-height: 0;
+	transition: max-height 0.5s ease, opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+#advisory-background {
+	height: 12rem;
+	width: 12rem;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+#advisory-numerals,
+#advisory-label { text-align: center; }
+
+/* US */
+.advisory-background-us-advisory {
+	margin-bottom: 1vh;
+	background: url("images/us_advisory.png");
+}
+.advisory-label-us-advisory {
+	padding-top: 1.25rem;
+	color: rgb(0, 0, 0);
+	letter-spacing: 0.1rem;
+	text-indent: 0.1rem;
+	transform:scale(1.20, 1);
+	font-size: 1.8rem;
+	font-weight: 600;
+	font-family: highwaygothic;
+}
+.advisory-numerals-us-advisory {
+	margin-top: -0.6rem;
+	color: rgb(0, 0, 0);
+	font-size: 4.5rem;
+	font-weight: bold;
+	font-family: highwaygothic;
+	transform:scale(1.30, 1);
+}
+
+/* EU */
+.advisory-background-eu-advisory {
+	margin-bottom: 1vh;
+	background: url("images/eu_advisory.png");
+}
+.advisory-label-eu-advisory {
+	display: none;
+}
+.advisory-numerals-eu-advisory {
+	padding-top: 2.75rem;
+	color: rgb(255, 255, 255);
+	font-size: 5.8rem;
+	font-weight: bold;
+	font-family: Arial;
+}
+
+/* Sweden */
+.advisory-background-sweden-advisory {
+	margin-bottom: 1vh;
+	background: url("images/sweden_advisory.png");
+}
+.advisory-label-sweden-advisory {
+	display: none;
+}
+.advisory-numerals-sweden-advisory {
+	padding-top: 4rem;
+	color: rgb(255, 255, 255);
+	font-size: 3.7rem;
+	font-weight: bold;
+	font-family: Arial;
+	letter-spacing: 0.75rem;
+	text-indent: 0.75rem;
+}
+
+/* United Kingdom */
+.advisory-background-uk-advisory {
+	margin-bottom: 1vh;
+	background: url("images/uk_advisory.png");
+}
+.advisory-label-uk-advisory {
+	display: none;
+}
+.advisory-numerals-uk-advisory {
+	padding-top: 7.45rem;
+	margin-left: 5.55vh;
+	color: rgb(0, 0, 0);
+	font-size: 3.25rem;
+	font-weight: bold;
+	font-family: transport;
+}
