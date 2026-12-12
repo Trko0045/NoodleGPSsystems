@@ -1,6 +1,6 @@
 # NoodleGPSSystems
 
-One resource that replaces **StreetLabel**, **speedlimit**, **postalcode (nearest-postal)** and **radar-while-driving**.
+One resource that replaces the need for 4 seperate resources **StreetLabel**, **speedlimit**, **postalcode (nearest-postal)** and **radar-while-driving**. + Player settings
 
 | Feature | Key | Command (default) | Default |
 |---|---|---|---|
