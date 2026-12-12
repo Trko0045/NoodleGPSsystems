@@ -83,3 +83,13 @@ html/                 one NUI page: label, postal, speed sign
 ## Settings menu
 Players open it with `/gpssettings` or `/noodlegps` (no arguments) and switch each feature on or off. Choices are saved per player. Close it with ESC, Backspace or the X button.
 `Config.Menu` has `Enabled`, `Command` and `Key` (leave `Key` empty for no key; players can rebind it in the FiveM key bindings). Labels are in `Config.Text.menuLabels`.
+
+
+
+## POSTAL
+to get postals go get them from this repo - all credits for the inpiration towards this resource goes to that creator <3
+https://github.com/DevBlocky/nearest-postal
+postal files 
+- https://github.com/DevBlocky/nearest-postal/blob/master/old-postals.json
+- https://github.com/DevBlocky/nearest-postal/blob/master/ocrp-postals.json
+- https://github.com/DevBlocky/nearest-postal/blob/master/new-postals.json
