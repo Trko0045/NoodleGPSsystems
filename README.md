@@ -14,9 +14,8 @@ Each player's toggles are saved on their own PC and survive reconnects (`Config.
 
 ## Install
 
-1. Remove `StreetLabel`, `speedlimit`, `postalcode`/`nearest-postal` and `radar-while-driving` from `server.cfg`.
-2. Put the `NoodleGPSSystems` folder in `resources/` and add `ensure NoodleGPSSystems`.
-3. Edit `config.lua` (the only file you normally need to touch).
+1. Put the `NoodleGPSSystems` folder in `resources/` and add `ensure NoodleGPSSystems`.
+2. Edit `config.lua` (the only file you normally need to touch).
 
 ## Commands
 
