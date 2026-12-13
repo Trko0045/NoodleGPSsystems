@@ -9,8 +9,8 @@ Config = {}
                 their choice is saved on their own PC when Config.SaveSettings is true)
       Command = chat command that toggles it (set to false to not register one)
 
-    In a vehicle every feature is always shown. "Default"/toggle only controls what happens ON FOOT
-    (and for the speed limit sign: whether it is shown in vehicles at all).
+    Switching a feature off turns it off everywhere (on foot and in a vehicle). The one exception is the
+    minimap (gps): it only controls the minimap ON FOOT, in a vehicle the minimap is always shown.
 ]]
 
 -- Console output (F8) for config / data problems. Keep false in production.
@@ -99,7 +99,7 @@ Config.Postal = {
 -------------------------------------------------------------------------------
 Config.Gps = {
     Enabled = true,  -- false = this resource never touches the minimap
-    Default = false, -- minimap hidden on foot until the player turns it on
+    Default = false, -- minimap hidden on foot until the player turns it on (vehicles always show it)
     Command = 'gps',
 }
 

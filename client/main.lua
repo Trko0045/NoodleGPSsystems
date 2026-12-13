@@ -102,7 +102,7 @@ end
 local function UpdateLabel(ped, coords, inVehicle)
     local cache = lastLabel
 
-    if not (streetsEnabled and (inVehicle or on.streets)) then
+    if not (streetsEnabled and on.streets) then
         if cache.show then
             cache.show = false
             Ui.Send('label', { show = false })
@@ -138,7 +138,7 @@ local function UpdatePostal(coords, inVehicle)
 
     local cache = lastPostal
 
-    if not (inVehicle or on.postal) then
+    if not on.postal then
         if cache.show then
             cache.show = false
             Ui.Send('postal', { show = false })
