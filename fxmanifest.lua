@@ -5,7 +5,7 @@ lua54 'yes'
 name 'NoodleGPSSystems'
 author 'EESFivePD'
 description 'Street label HUD, nearest postal, GPS (minimap) toggle and speed limit signs in one resource'
-version '0.1.0'
+version '1.0.1'
 
 shared_scripts {
     'config.lua',
